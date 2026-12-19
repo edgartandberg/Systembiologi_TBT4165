@@ -1,94 +1,92 @@
-# TBT4165 — Revision Worksheet
+# TBT4165 — Repetisjonsark
 
-Reconstructed from the project notebooks in this repo (`Systembio prosjekt 3`, `Systembio_prosjekt_4`, `Systembio_prosjekt_5`) plus the lecture overview (`oversikt forelesninger systembio.txt`). Projects 1 and 2 are not present in this repo — the sections below for them are **reconstructed guesses** based on the Section I (Networks) lecture topics and the unused `Lotr_network.txt` dataset, not verified originals.
-
-Legend: **[confirmed]** = taken directly from your notebook. **[guessed]** = inferred for revision practice, not verified.
+Rekonstruert fra prosjekt-notebookene i dette repoet (`Systembio prosjekt 3`, `Systembio_prosjekt_4`, `Systembio_prosjekt_5`) samt forelesningsoversikten (`oversikt forelesninger systembio.txt`). Prosjekt 1 og 2 finnes ikke i dette repoet — seksjonene under for disse er **rekonstruerte gjetninger** basert på temaene i Seksjon I (Nettverk) og datasettet `Lotr_network.txt`, som ligger ubrukt i repoet. Dette er altså ikke verifiserte originaloppgaver.
 
 ---
 
-## Project 1 (guessed) — Basic network properties
+## Prosjekt 1 (gjettet) — Grunnleggende nettverksegenskaper
 
-Likely topic: Lectures 1–2 (adjacency matrices, degree/connectivity, clustering). Probably built around the Lord of the Rings character co-occurrence network (`Lotr_network.txt`), which sits unused in this repo.
+Sannsynlig tema: Forelesning 1–2 (adjacency-matriser, grad/konnektivitet, klustring). Sannsynligvis bygget rundt nettverket av karakterer fra Ringenes Herre (`Lotr_network.txt`).
 
-1. Build the (weighted) adjacency matrix from the LOTR character edge list.
-2. Compute the connectivity (degree) of each node, and the network's connectivity distribution.
-3. Compute the average connectivity of the network.
-4. Compute the clustering coefficient of individual nodes and the average clustering coefficient of the network.
-5. Compute network distance between pairs of nodes and the network diameter.
-6. Compare the real network's degree distribution and clustering to an Erdős–Rényi (ER) random graph with matching node/edge count — discuss differences.
+1. Bygg (den vektede) adjacency-matrisen fra LOTR-karakterenes kantliste («edge list»).
+2. Beregn konnektiviteten (graden) til hver node, samt nettverkets konnektivitetsfordeling.
+3. Beregn gjennomsnittlig konnektivitet i nettverket.
+4. Beregn klustringskoeffisienten til enkeltnoder og nettverkets gjennomsnittlige klustringskoeffisient.
+5. Beregn nettverksavstanden mellom nodepar og nettverkets diameter.
+6. Sammenlign det reelle nettverkets gradfordeling og klustring med en Erdős–Rényi (ER)-tilfeldig graf med tilsvarende antall noder/kanter — diskuter forskjellene.
 
-## Project 2 (guessed) — Network models, centrality, robustness
+## Prosjekt 2 (gjettet) — Nettverksmodeller, sentralitet, robusthet
 
-Likely topic: Lectures 3–6 (small-world/scale-free models, centrality, robustness, disease networks).
+Sannsynlig tema: Forelesning 3–6 (småverdens-/skalafrie modeller, sentralitet, robusthet, sykdomsnettverk).
 
-1. Generate a Watts–Strogatz small-world model and a Barabási–Albert (BA) scale-free model; compare their degree distributions and clustering to the real (LOTR) network.
-2. Explain preferential attachment in the BA model and why many biological/social networks are scale-free.
-3. Compute betweenness centrality for all nodes; identify "bridge" nodes/edges that connect otherwise separate clusters.
-4. Simulate network decomposition ("peeling") / node removal:
-   - Random node removal (simulating an ER-like network's robustness)
-   - Targeted removal of highest-degree nodes (simulating a scale-free network's vulnerability)
-   - Plot and compare robustness curves (e.g., size of largest connected component vs. fraction of nodes removed)
-5. Discuss degree correlations / assortativity in the network.
-6. (Possible extension) Relate findings to disease networks / the human diseasome if Project 2 reached Lecture 6 material.
-
----
-
-## Project 3 [confirmed] — Toy model & intro to *E. coli* core FBA
-
-### 1.1 Toy metabolic network (8 reactions R1–R8, 8 metabolites A, B, C, D, E, ATP, ADP, Pi)
-
-1. **(i)** Specify which metabolites are transported across the cell boundary, and in which direction.
-2. **(ii)** Write the stoichiometric matrix **S** (reactions × metabolites ordering as given). How many degrees of freedom does the system have, and what is the dimensionality of the solution space (null space of **S**)?
-3. **(iii)** Given an upper flux bound of 10 mmol gDW⁻¹h⁻¹ for R1, what is the maximal attainable flux through R8, and the corresponding flux distribution? What is the net ATP production (flux through R7)? Implement in `cobrapy` and verify by setting R8 as the objective.
-4. **(iv)** Maximizing ATP yield has been shown to be a realistic cellular objective in some cases. With the same R1 bound as (iii), explain and discuss the maximal feasible net ATP production (flux through R7). Verify with `cobrapy`.
-5. **(v)** Constrain the flux of R6 to zero by adding a new row to **S** (all zero except a 1 in the R6 column). Explain why this constrains R6's flux to zero. What is the new dimensionality of **S**?
-
-### 1.2 *E. coli* core model
-
-6. **(i)** Load `ecoli_core_model.xml` via `read_sbml_model`. Describe its contents (number of reactions, metabolites, genes) and list the metabolic subsystems implemented (`model.groups`).
-7. **(ii)** Simulate optimal aerobic growth on minimal glucose media (glucose uptake lower bound −18.5, O₂ lower bound −1000 mmol gDW⁻¹h⁻¹). What is the maximal specific growth rate, and the uptake fluxes of glucose, ammonia, oxygen, and inorganic phosphate?
-8. **(iii)** What is the secretion profile under anaerobic growth on glucose? Compare to aerobic growth (ii) and give a biochemical explanation for the differences.
-9. **(iv)** Visualize aerobic vs. anaerobic flux distributions on the *E. coli* core pathway map in Escher (export reaction fluxes to a JSON dict, load into Escher). Describe and discuss the differences.
-10. **(v)** With substrate uptake capped at 10 mmol gDW⁻¹h⁻¹, maximize growth individually on each carbon source in Table 1 (acetate, acetaldehyde, 2-oxoglutarate, ethanol, D-fructose, fumarate, D-glucose, L-glutamine, L-glutamate, D-lactate, L-malate, pyruvate, succinate), under both aerobic and anaerobic conditions.
+1. Generer en Watts–Strogatz småverdensmodell og en Barabási–Albert (BA) skalafri modell; sammenlign gradfordeling og klustring med det reelle (LOTR-)nettverket.
+2. Forklar preferensiell tilknytning («preferential attachment») i BA-modellen, og hvorfor mange biologiske/sosiale nettverk er skalafrie.
+3. Beregn betweenness-sentralitet for alle noder; identifiser «bro»-noder/-kanter som kobler sammen ellers adskilte klustre.
+4. Simuler nettverksdekomponering («peeling») / nodefjerning:
+   - Tilfeldig nodefjerning (simulerer robustheten til et ER-lignende nettverk)
+   - Målrettet fjerning av noder med høyest grad (simulerer sårbarheten til et skalafritt nettverk)
+   - Plott og sammenlign robusthetskurver (f.eks. størrelsen på den største sammenhengende komponenten som funksjon av andel fjernede noder)
+5. Diskuter gradkorrelasjoner / assortativitet i nettverket.
+6. (Mulig utvidelse) Relater funnene til sykdomsnettverk / «human diseasome» hvis Prosjekt 2 nådde stoffet fra Forelesning 6.
 
 ---
 
-## Project 4 [confirmed] — Phenotype Phase Plane (PhPP) & gene essentiality
+## Prosjekt 3 [bekreftet] — Toy-modell og intro til *E. coli*-kjernemodellen (FBA)
 
-### 1.1 Phenotype phase plane analysis
+### 1.1 Toy-metabolsk nettverk (8 reaksjoner R1–R8, 8 metabolitter A, B, C, D, E, ATP, ADP, Pi)
 
-1. **(i)** Using `cobrapy`'s `production_envelope`, calculate growth rate vs. glucose uptake flux (0 to −25 mmol gDW⁻¹h⁻¹) with O₂ unlimited. Plot it.
-2. **(ii)** Repeat with O₂ uptake capped at −10 mmol gDW⁻¹h⁻¹. Compare and explain the differences from (i).
-3. **(iii)** Repeat (i)–(ii) using succinate as the sole carbon source. Compare, using the growth rates from Project 3's Table 1 to support your argument.
-4. **(iv)** Plot a 2D PhPP and associated shadow prices for glucose vs. oxygen using the `PhPP` function from `tbtFunctions`, with a flux range evenly spaced between 0 and −20 (50 points).
-5. **(v)** How many unique phases does this PhPP have? Classify each as: dual-substrate limitation (α < 0), futile phase (α > 0), single-substrate limitation (π_x = 0 or π_y = 0), or infeasible phase.
-6. **(vi)** Assuming growth optimality, where would real *E. coli* strains be located on this PhPP in vivo?
+1. **(i)** Angi hvilke metabolitter som transporteres over cellegrensen, og i hvilken retning.
+2. **(ii)** Skriv opp den støkiometriske matrisen **S** (med reaksjons-/metabolittrekkefølgen som gitt). Hvor mange frihetsgrader har dette reaksjonssystemet, og hva er dimensjonaliteten til løsningsrommet (nullrommet til **S**)?
+3. **(iii)** Gitt en øvre fluksgrense for R1 på 10 mmol gTV⁻¹t⁻¹, hva er den maksimalt oppnåelige fluksen gjennom R8, og den tilhørende fluksfordelingen? Hva er netto ATP-produksjon (dvs. fluksen gjennom R7)? Implementer modellen i `cobrapy` og verifiser svaret ved å velge R8 som objektiv og maksimere fluksen gjennom den.
+4. **(iv)** Det er vist at maksimering av ATP-utbytte i enkelte tilfeller er et realistisk cellulært mål. Gitt samme fluksgrense for R1 som i (iii), forklar og diskuter den maksimale oppnåelige netto ATP-produksjonen (fluksen gjennom R7). Verifiser svaret ved hjelp av `cobrapy`.
+5. **(v)** Anta at fluksen gjennom R6 skal begrenses til null. Dette kan implementeres i den støkiometriske matrisen ved å legge til en ny rad i **S** der alle kolonneverdier er null bortsett fra kolonne 6, som er 1. Forklar hvorfor dette vil begrense fluksen gjennom R6 til null. Hva er dimensjonaliteten til den nye støkiometriske matrisen?
 
-### 1.2 Gene deletion analysis
+### 1.2 *Escherichia coli*-kjernemodellen
 
-7. **(i-a)** Run a single-gene-deletion study (aerobic glucose). Scatter-plot relative growth rates (mutant/WT). Define what counts as an "essential gene."
-8. **(i-b)** Identify the name and function of each essential gene found (check model annotations and/or EcoCyc).
-9. **(i-c)** Give plausible explanations for why each is essential.
-10. **(ii)** Switch the carbon source to acetate and redo the single-deletion analysis. Compare the general trend to glucose; identify essential genes common to both environments vs. specific to acetate, and explain why.
-11. **(iii-a)** Run a complete double-gene-deletion study (original nutrient environment). What fraction of double knockouts are essential (lethal)?
-12. **(iii-b)** Which genes appear in the largest number of essential double-knockout combinations? Why might that be?
-13. **(iv)** Repeat the double-deletion analysis with acetate as the sole carbon source.
-14. **(v)** Using results from (i) and (iii), identify the synthetic-lethal gene pairs (individually non-essential, jointly lethal). How many are there?
-15. **(vi)** Pick a partially-essential gene (reduces growth but not to zero). Visualize its optimal flux distribution in Escher vs. wild type. Discuss and explain the differences.
+6. **(i)** Last ned `ecoli_core_model` fra Blackboard og les inn modellen med funksjonen `read_sbml_model` i `cobrapy`. Gi en beskrivelse av innholdet (antall reaksjoner, metabolitter, gener osv.). Hvilke metabolske undersystemer er implementert i modellen?
+7. **(ii)** Simuler den optimale vekstfenotypen under aerobe, minimale glukosebetingelser, ved å sette nedre grense for glukoseopptak (`EX_glc__D_e`) til en biologisk rimelig opptaksrate på −18.5 mmol gTV⁻¹t⁻¹ og oksygenopptaket `EX_o2_e` til −1000 mmol gTV⁻¹t⁻¹. Hva er den maksimale spesifikke vekstraten, og hva er opptaksfluksene for glukose, ammoniakk, oksygen og uorganisk fosfat i den optimale løsningen?
+8. **(iii)** Hva er sekresjonsprofilen ved anaerob vekst på glukose? Sammenlign med aerob vekst på glukose (ii), og gi en biokjemisk forklaring på forskjellene.
+9. **(iv)** Visualiser reaksjonsfluksene for både den aerobe og den anaerobe fluksfenotypen ved hjelp av *E. coli*-kjernemodellens stoffskiftekart i Escher (lag en ordbok over reaksjons-id-er og tilhørende fluks, og skriv denne til en json-fil). Importer dataene i Escher ved å klikke Data → Load reaction data, og velg json-filen. Beskriv og diskuter forskjellen i fluksfordelinger.
+10. **(v)** Med maksimal substratopptaksfluks satt til 10 mmol gTV⁻¹t⁻¹, maksimer veksten ved bruk av hver av karbonkildene i Tabell 1 (acetat, acetaldehyd, 2-oksoglutarat, etanol, D-fruktose, fumarat, D-glukose, L-glutamin, L-glutamat, D-laktat, L-malat, pyruvat, succinat) enkeltvis, under både aerobe og anaerobe betingelser.
 
 ---
 
-## Project 5 [confirmed] — OptKnock & metabolic engineering
+## Prosjekt 4 [bekreftet] — Fenotype-faseplan (PhPP) og genessensialitet
 
-1. **(i)** Explain Flux Variability Analysis (FVA) and how it's used to find reaction flux ranges in constraint-based models.
-2. **(ii)** Using the *E. coli* core model, what is the flux variability of acetate and succinate excretion at optimal growth? At 50% of optimal growth? Is secretion of these metabolites coupled to growth? Discuss.
-3. **(iii)** In your own words, describe OptKnock — its purpose and underlying assumptions.
-4. **(iv)** Using the brute-force `phonyOptKnock` function from `tbtFunctions.py`:
-   - **(a)** Is `fva_min` or `fva_max` more useful for predicting acetate secretion?
-   - **(b)** Run a single-knockout OptKnock search for acetate secretion. How many candidate mutants enforce acetate production at optimal growth? What is/are the best-performing mutant(s)?
-   - **(c)** Repeat with double knockouts.
-   - **(d)** Plot the production envelope (acetate secretion vs. growth) for wild type vs. a best-performing mutant from (b)/(c). Explain what the plot shows.
-5. **(v)** Repeat (iv)(b)–(d) with succinate secretion as the target reaction.
-6. **(vi)** Pick one of the best double-knockout mutants from (iv) or (v); visualize and compare its optimal flux distribution to wild type. Give a biochemical explanation for the mutant's higher secretion.
-7. **(vii)** Explain Minimization of Metabolic Adjustment (MOMA) and its underlying assumptions. Simulate the MOMA flux distribution for your selected mutant; discuss the resulting growth rate and target-metabolite secretion flux. If MOMA production is lower than the FBA prediction, what could be done experimentally to improve the secretion flux?
-8. **(viii)** Thraustochytrids accumulate ω-3 lipids under nitrogen depletion and growth cessation. Given what you've learned about OptKnock, discuss whether this method is applicable to identifying knockout mutants with increased lipid productivity in this case.
+### 1.1 Fenotype-faseplananalyse
+
+1. **(i)** Bruk `cobrapy`-funksjonen `production_envelope` til å beregne vekstraten som funksjon av glukoseopptaksfluks når oksygen er ubegrenset, for *E. coli*-kjernemodellen. Plott vekst mot glukoseopptaksfluks fra 0 til −25 mmol gTV⁻¹t⁻¹.
+2. **(ii)** Som i (i), men begrens nå oksygenopptaksfluksen til −10 mmol gTV⁻¹t⁻¹. Sammenlign og forklar forskjellene fra resultatene i (i).
+3. **(iii)** Som i (i) og (ii), men med succinat som eneste karbonkilde. Sammenlign og forklar forskjellene fra (i) og (ii). Bruk de beregnede vekstratene fra Tabell 1 i Prosjekt 3 til å argumentere for resultatene dine.
+4. **(iv)** Plott en 2D-PhPP med tilhørende skyggepriser for glukose og oksygen ved hjelp av `PhPP`-funksjonen og tilhørende plottefunksjoner i `tbtFunctions`-modulen. Bruk et `flux_range` jevnt fordelt mellom 0 og −20 med 50 datapunkter.
+5. **(v)** Hvor mange unike faser har denne PhPP-en? Klassifiser dem som: dobbel substratbegrensning (α < 0), ufruktbar («futile») fase (α > 0), enkel substratbegrensning (π_x = 0 eller π_y = 0), eller ugjennomførbar («infeasible») fase.
+6. **(vi)** Gitt den rimelige antakelsen om vekstoptimalitet, hvor tror du *E. coli*-stammer vil befinne seg på denne PhPP-en in vivo?
+
+### 1.2 Genutslettingsanalyse
+
+7. **(i-a)** Gjennomfør en enkeltgen-utslettingsstudie for alle genene i *E. coli*-kjernemodellen, under standard næringsmiljø (aerob glukose). Ved å lage et spredningsdiagram av relative vekstrater (mutant vekst / villtype vekst) for alle genutslettinger, definer hva du anser som et essensielt gen.
+8. **(i-b)** Identifiser navn og funksjon til alle de essensielle genene du fant. Det kan være nyttig å se hvilke reaksjoner disse genene er assosiert med i modellen, men også å sjekke biokjemiske databaser som [EcoCyc](https://ecocyc.org/).
+9. **(i-c)** Gi plausible forklaringer på hvorfor de er essensielle.
+10. **(ii)** Endre den enkle karbonkilden fra glukose til acetat og gjenta analysen i (a) (ikke nødvendig å gå i detalj på funksjonen til hvert gen, men kommenter den generelle trenden). Identifiser også de essensielle genene som er felles for begge næringsmiljøene, og de som er spesifikke for acetat. Forklar hvorfor det er slik.
+11. **(iii-a)** Gjennomfør en komplett dobbeltgen-utslettingsstudie av modellen i det opprinnelige næringsmiljøet. Hva er andelen essensielle dobbeltgen-knockouter?
+12. **(iii-b)** Hvilke gener er involvert i flest essensielle dobbelt-knockout-kombinasjoner? Noen anelse om hvorfor?
+13. **(iv)** Samme analyse som i (iii), men denne gangen med acetat som eneste karbonkilde.
+14. **(v)** Bruk resultatene fra (i) og (iii) til å identifisere kun de syntetisk letale genkombinasjonene. Hvor mange er det?
+15. **(vi)** Velg et delvis essensielt gen fra (a) (dvs. et gen som, når det utslettes, reduserer modellens relative vekstrate, men ikke under den valgte essensialitetsterskelen). Visualiser dets optimale fluksfordeling i Escher og sammenlign med villtypens fluksfordeling. Diskuter og forklar de observerte forskjellene i fluksfenotyper.
+
+---
+
+## Prosjekt 5 [bekreftet] — OptKnock og metabolsk ingeniørkunst
+
+1. **(i)** Forklar hva flux variability-analyse (FVA) er, og hvordan den brukes til å finne fluksområder for reaksjoner i constraint-baserte metabolske modeller.
+2. **(ii)** Ved bruk av *E. coli*-kjernemodellen: hva er fluksvariabiliteten for acetat- og succinatutskillelse når modellen vokser optimalt? Hva med ved 50 % av den optimale vekstraten? Er utskillelsen av disse metabolittene koblet til vekst? Diskuter.
+3. **(iii)** Gi med egne ord en beskrivelse av OptKnock. Hva brukes den til, og hva er de underliggende antakelsene i rammeverket?
+4. **(iv)** Vi skal nå bruke OptKnock, funnet som funksjonen `phonyOptKnock` i `tbtFunctions.py` på Blackboard, til å identifisere reaksjoner hvis tilhørende gener kan slås ut for å øke acetatutskillelsen. Som navnet antyder, er ikke dette en ordentlig implementasjon av OptKnock-algoritmen (den som egentlig skulle vært kompatibel med `cobrapy` er buggy og ganske plagsom). Denne brute-force-implementasjonen tester i stedet alle individuelle knockout-kombinasjoner (etter noe reaksjonsfiltrering) og rangerer dem basert på resultatene. Siden vi jobber med den relativt lille *E. coli*-kjernemodellen, går simulering av enkelt- og dobbelt-knockout-kombinasjoner relativt raskt. Vær imidlertid oppmerksom på tidskompleksiteten dersom du vil teste trippel- og firedobbel-knockout-strategier...
+   - **(a)** I resultat-dataframen som returneres av `phonyOptKnock`, hva tror du er mest nyttig for å predikere acetatutskillelse — `fva_min` eller `fva_max`?
+   - **(b)** Gjennomfør en enkelt-knockout-utslettelse med OptKnock for acetatutskillelse. Hvor mange kandidatmutanter har tvungen acetatproduksjon ved optimal vekst? Hva er den/de best presterende mutanten(e)?
+   - **(c)** Gjenta analysen i (b), men nå med dobbelt-knockouter.
+   - **(d)** Plott produksjonskonvolutten («production envelope») for acetatutskillelse mot vekst for villtypemodellen og en av de best presterende mutantene i (b–c). Forklar med egne ord hva denne figuren viser.
+5. **(v)** Gjenta (iv)(b–d), men nå med succinatutskillelse som målreaksjon.
+6. **(vi)** Velg en av de best presterende dobbelt-knockout-mutantene i (iv) eller (v), og visualiser dens optimale fluksfordeling og sammenlign med villtypens. Gi en biokjemisk forklaring på hvorfor mutanten har høyere utskillelse av acetat/succinat.
+7. **(vii)** Forklar med egne ord minimization of metabolic adjustment (MOMA) og dens underliggende antakelser. Ved bruk av din valgte mutant i (iv) eller (v) c), simuler MOMA-fluksfordelingen og diskuter den resulterende vekstraten og utskillelsesfluksen for målmetabolitten. Hvis produksjonen av målmetabolitten er lavere enn for FBA-løsningen, hva kunne du gjort eksperimentelt for å forbedre utskillelsesfluksen?
+8. **(viii)** Thraustochytrider er heterotrofe mikroorganismer som under nitrogenmangel og vekststans begynner å syntetisere og akkumulere store mengder lipider som inneholder ω-3-fettsyrer. Gitt det du har lært om OptKnock, diskuter hvorvidt denne metoden kan være anvendbar for dette spesifikke problemet, for å identifisere potensielle knockout-mutanter med økt lipidproduktivitet.
